@@ -1,0 +1,80 @@
+﻿@model IEnumerable<EmployeeRecordManagement.Models.Department>
+
+@{
+    ViewData["Title"] = "Department List";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <h2>Department List</h2>
+
+        <a asp-action="Create" class="btn btn-primary">
+            Create New Department
+        </a>
+
+    </div>
+
+    <table class="table table-bordered table-hover">
+
+        <thead class="table-dark">
+
+            <tr>
+
+                <th>Department ID</th>
+
+                <th>Department Name</th>
+
+                <th width="250">Action</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+
+                    <td>@item.DepartmentId</td>
+
+                    <td>@item.DepartmentName</td>
+
+                    <td>
+
+                        <a asp-action="Edit"
+                           asp-route-id="@item.DepartmentId"
+                           class="btn btn-warning btn-sm">
+
+                            Edit
+
+                        </a>
+
+                        <a asp-action="Details"
+                           asp-route-id="@item.DepartmentId"
+                           class="btn btn-info btn-sm text-white">
+
+                            Details
+
+                        </a>
+
+                        <a asp-action="Delete"
+                           asp-route-id="@item.DepartmentId"
+                           class="btn btn-danger btn-sm">
+
+                            Delete
+
+                        </a>
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>

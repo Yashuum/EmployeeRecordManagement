@@ -1,0 +1,32 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center mb-5">
+    <h1 class="display-5 fw-bold">Employee Record Management System</h1>
+    <p class="text-muted">Manage your departments and employees from one place</p>
+</div>
+
+<div class="row justify-content-center g-4">
+    <div class="col-md-4">
+        <div class="card text-center shadow-sm border-0">
+            <div class="card-body py-4">
+                <div class="display-4 fw-bold text-primary">@ViewBag.TotalDepartments</div>
+                <h5 class="card-title mt-2">Departments</h5>
+                <p class="text-muted">Total departments in the system</p>
+                <a asp-controller="Department" asp-action="Index" class="btn btn-primary">Manage Departments</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card text-center shadow-sm border-0">
+            <div class="card-body py-4">
+                <div class="display-4 fw-bold text-success">@ViewBag.TotalEmployees</div>
+                <h5 class="card-title mt-2">Employees</h5>
+                <p class="text-muted">Total employees in the system</p>
+                <a asp-controller="Employee" asp-action="Index" class="btn btn-success">Manage Employees</a>
+            </div>
+        </div>
+    </div>
+</div>

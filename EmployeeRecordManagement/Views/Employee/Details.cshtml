@@ -1,0 +1,23 @@
+﻿@model EmployeeRecordManagement.Models.Employee
+
+@{
+    ViewData["Title"] = "Employee Details";
+}
+
+<h2 class="mb-4">Employee Details</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <table class="table table-bordered">
+            <tr><th>Name</th><td>@Model.EmployeeName</td></tr>
+            <tr><th>Designation</th><td>@Model.Designation</td></tr>
+            <tr><th>Department</th><td>@Model.Department?.DepartmentName</td></tr>
+            <tr><th>Reporting Person</th><td>@(Model.ReportingPerson?.EmployeeName ?? "None")</td></tr>
+            <tr><th>Date of Birth</th><td>@Model.DOB.ToString("dd-MM-yyyy")</td></tr>
+            <tr><th>Salary</th><td>@Model.Salary.ToString("N2")</td></tr>
+        </table>
+
+        <a asp-action="Edit" asp-route-id="@Model.EmployeeId" class="btn btn-warning">Edit</a>
+        <a asp-action="Index" class="btn btn-secondary ms-2">Back to List</a>
+    </div>
+</div>

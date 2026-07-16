@@ -1,0 +1,27 @@
+﻿@model EmployeeRecordManagement.Models.Employee
+
+@{
+    ViewData["Title"] = "Delete Employee";
+}
+
+<h2 class="mb-4">Delete Employee</h2>
+
+<div class="alert alert-danger">Are you sure you want to delete this employee?</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <table class="table table-bordered">
+            <tr><th>Name</th><td>@Model.EmployeeName</td></tr>
+            <tr><th>Designation</th><td>@Model.Designation</td></tr>
+            <tr><th>Department</th><td>@Model.Department?.DepartmentName</td></tr>
+            <tr><th>Reporting Person</th><td>@(Model.ReportingPerson?.EmployeeName ?? "None")</td></tr>
+            <tr><th>Salary</th><td>@Model.Salary.ToString("N2")</td></tr>
+        </table>
+
+        <form asp-action="Delete">
+            <input type="hidden" asp-for="EmployeeId" />
+            <button type="submit" class="btn btn-danger">Yes, Delete</button>
+            <a asp-action="Index" class="btn btn-secondary ms-2">Cancel</a>
+        </form>
+    </div>
+</div>

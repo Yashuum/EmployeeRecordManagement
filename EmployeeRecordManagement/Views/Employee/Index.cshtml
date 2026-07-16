@@ -1,0 +1,62 @@
+﻿@model IEnumerable<EmployeeRecordManagement.Models.Employee>
+
+@{
+    ViewData["Title"] = "Employees";
+}
+
+<h2 class="mb-4">Employees</h2>
+
+<form method="get" asp-action="Index" class="row g-2 mb-3">
+    <div class="col-md-4">
+        <input type="text" name="searchName" value="@ViewBag.SearchName" class="form-control" placeholder="Search by Name" />
+    </div>
+    <div class="col-md-4">
+        <select name="searchDepartmentId" class="form-select">
+            <option value="">-- All Departments --</option>
+            @foreach (var item in (SelectList)ViewBag.Departments)
+            {
+                <option value="@item.Value" selected="@(item.Value == ViewBag.SearchDepartmentId?.ToString())">@item.Text</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">Search</button>
+    </div>
+    <div class="col-md-2">
+        <a asp-action="Index" class="btn btn-secondary w-100">Clear</a>
+    </div>
+</form>
+
+<a asp-action="Create" class="btn btn-primary mb-3">+ New Employee</a>
+
+<table class="table table-bordered table-hover table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Designation</th>
+            <th>Department</th>
+            <th>Reporting Person</th>
+            <th>DOB</th>
+            <th>Salary</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var emp in Model)
+        {
+            <tr>
+                <td>@emp.EmployeeName</td>
+                <td>@emp.Designation</td>
+                <td>@emp.Department?.DepartmentName</td>
+                <td>@(emp.ReportingPerson?.EmployeeName ?? "None")</td>
+                <td>@emp.DOB.ToString("dd-MM-yyyy")</td>
+                <td>@emp.Salary.ToString("N2")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@emp.EmployeeId" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Details" asp-route-id="@emp.EmployeeId" class="btn btn-info btn-sm">Details</a>
+                    <a asp-action="Delete" asp-route-id="@emp.EmployeeId" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
